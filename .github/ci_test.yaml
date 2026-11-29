@@ -2,23 +2,32 @@ name: CI - Lint and Test
 
 on: 
   pull_request:
+    paths:
+      - 'task1/**'
   push:
     branches: [main]
+    paths:
+      - 'task1/**'
+    
 
 jobs: 
   lint: 
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: task1
+
     steps:
-    - name: checkout code
+    - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: install flake8
+    - name: Install flake8
       run:
         pip install -r requirements.txt
       
-    - name: run lintig test of the app.py code
+    - name: Lint Python code
       run: 
-        flake8 . #or can specify the file: run: flake8 app.py
+        flake8 .
 
 
  

@@ -1,6 +1,10 @@
 name: Code of Code combined
 
-on: push
+on: 
+  push:
+    paths:
+      - 'ch4/**'
+
 
 jobs:
   build:
