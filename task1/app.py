@@ -1,2 +1,2 @@
 def add(a, b):
-    return a + b  # trigger test
+    return a + b  # trigger ci
